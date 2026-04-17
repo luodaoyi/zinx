@@ -226,9 +226,18 @@ func (c *WsConnection) StartReader() {
 				c.cancel()
 				return
 			}
-			if messageType == websocket.PingMessage {
+			if messageType == websocket.PingMessage || messageType == websocket.PongMessage {
 				c.updateActivity()
 				continue
+			}
+			if messageType == websocket.CloseMessage {
+				c.cancel()
+				return
+			}
+			if zconf.GlobalObject.WsBinaryOnly && messageType != websocket.BinaryMessage {
+				zlog.Ins().ErrorF("websocket connection only accepts binary frames, got messageType=%d remote=%s", messageType, c.RemoteAddr().String())
+				c.cancel()
+				return
 			}
 			n := len(buffer)
 			if err != nil {

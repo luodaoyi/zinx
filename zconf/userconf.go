@@ -64,15 +64,6 @@ func UserConfToGlobal(config *Config) {
 		GlobalObject.LogFile = config.LogFile
 		zlog.SetLogFile(GlobalObject.LogDir, GlobalObject.LogFile)
 	}
-	if config.LogSaveDays > 0 {
-		GlobalObject.LogSaveDays = config.LogSaveDays
-	}
-	if config.LogFileSize > 0 {
-		GlobalObject.LogFileSize = config.LogFileSize
-	}
-	if config.LogCons {
-		GlobalObject.LogCons = config.LogCons
-	}
 
 	// Keepalive
 	if config.HeartbeatMax != 0 {
@@ -96,6 +87,7 @@ func UserConfToGlobal(config *Config) {
 	if config.WsPath != "" {
 		GlobalObject.WsPath = config.WsPath
 	}
+	GlobalObject.WsBinaryOnly = config.WsBinaryOnly
 
 	if config.RouterSlicesMode {
 		GlobalObject.RouterSlicesMode = config.RouterSlicesMode
@@ -149,4 +141,5 @@ func UserConfToGlobal(config *Config) {
 		GlobalObject.KcpFecParityShards = config.KcpFecParityShards
 	}
 
+	ApplyEnvOverrides(config)
 }
